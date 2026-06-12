@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-slate-50 text-slate-900;
+}
+
+.markdown-body h1 {
+  @apply text-2xl font-bold mt-6 mb-3;
+}
+
+.markdown-body h2 {
+  @apply text-xl font-semibold mt-5 mb-2 text-slate-800;
+}
+
+.markdown-body h3 {
+  @apply text-lg font-medium mt-4 mb-2;
+}
+
+.markdown-body p {
+  @apply mb-3 leading-relaxed;
+}
+
+.markdown-body ul {
+  @apply list-disc pl-6 mb-3;
+}
+
+.markdown-body ol {
+  @apply list-decimal pl-6 mb-3;
+}
+
+.markdown-body li {
+  @apply mb-1;
+}
+
+.markdown-body strong {
+  @apply font-semibold;
+}
+
+.markdown-body table {
+  @apply w-full border-collapse mb-4 text-sm;
+}
+
+.markdown-body th,
+.markdown-body td {
+  @apply border border-slate-200 px-3 py-2 text-left;
+}
+
+.markdown-body th {
+  @apply bg-slate-100 font-medium;
+}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ERP 데이터 분석</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1>ERP 분석</h1>
+        <p>경영 대시보드 &amp; 보고서</p>
+      </div>
+      <nav class="nav">
+        <button class="nav-btn active" data-page="input">데이터입력</button>
+        <button class="nav-btn" data-page="dashboard">대시보드</button>
+        <button class="nav-btn" data-page="report">분석보고서</button>
+        <button class="nav-btn" data-page="raw">원본데이터</button>
+      </nav>
+      <div class="status-panel">
+        <div class="status-item">
+          <span class="dot dot-yellow" id="status-upload-dot"></span>
+          <span id="status-upload-text">업로드 대기</span>
+        </div>
+        <div class="status-item">
+          <span class="dot dot-gray" id="status-valid-dot"></span>
+          <span id="status-valid-text">검증 필요</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <h2>ERP 데이터 분석 시스템</h2>
+      </header>
+      <div class="content">
+        <!-- 데이터입력 -->
+        <section id="page-input" class="page active">
+          <div class="toolbar">
+            <div>
+              <h2 class="page-title">데이터입력</h2>
+              <p class="page-desc">ERP CSV 4개 파일을 업로드한 후 유효성 검사를 실행하세요.</p>
+            </div>
+            <button class="btn btn-secondary" id="btn-sample">샘플 데이터 불러오기</button>
+          </div>
+          <div id="input-message"></div>
+          <div id="upload-zones"></div>
+          <div style="text-align:right;margin:16px 0">
+            <button class="btn btn-primary" id="btn-validate" disabled>유효성 검사 실행</button>
+          </div>
+          <div id="validation-result"></div>
+        </section>
+
+        <!-- 대시보드 -->
+        <section id="page-dashboard" class="page">
+          <h2 class="page-title">경영 대시보드</h2>
+          <p class="page-desc">검증된 ERP 데이터 기반 핵심 경영 지표</p>
+          <div id="dashboard-content"></div>
+        </section>
+
+        <!-- 분석보고서 -->
+        <section id="page-report" class="page">
+          <div class="toolbar">
+            <div>
+              <h2 class="page-title">분석보고서</h2>
+              <p class="page-desc">Gemini AI가 ERP 데이터를 분석하여 경영분석보고서를 생성합니다.</p>
+              <p class="page-desc" id="report-time" style="font-size:12px;color:#94a3b8"></p>
+            </div>
+            <div class="toolbar-actions">
+              <button class="btn btn-secondary hidden" id="btn-copy">복사</button>
+              <button class="btn btn-secondary hidden" id="btn-download-md">Markdown</button>
+              <button class="btn btn-secondary hidden" id="btn-download-pdf">PDF</button>
+              <button class="btn btn-secondary hidden" id="btn-download-docx">Word</button>
+              <button class="btn btn-primary" id="btn-generate">보고서 생성</button>
+            </div>
+          </div>
+          <div id="report-message"></div>
+          <div id="report-content"></div>
+        </section>
+
+        <!-- 원본데이터 -->
+        <section id="page-raw" class="page">
+          <h2 class="page-title">원본데이터</h2>
+          <p class="page-desc">업로드된 ERP CSV 데이터를 조회합니다.</p>
+          <div id="raw-content"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
